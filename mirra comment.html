@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mirrative コメントビューアー</title>
+  <style>
+    body {
+      background-color: transparent;
+      color: white;
+      font-size: 20px;
+      font-family: sans-serif;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    #comment-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .comment {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 6px 10px;
+      border-radius: 6px;
+      animation: fadeIn 0.5s ease-in;
+      opacity: 1;
+      transition: opacity 1s ease-out;
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 消える時のアニメーション */
+    .fade-out {
+      opacity: 0 !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="comment-box"></div>
+
+  <script>
+    const box = document.getElementById("comment-box");
+    const shown = new Set();
+
+    setInterval(() => {
+      const comment = localStorage.getItem("mirrative-latest-comment");
+      if (comment && !shown.has(comment)) {
+        const div = document.createElement("div");
+        div.className = "comment";
+        div.innerText = comment;
+        box.appendChild(div);
+        shown.add(comment);
+
+        // 一定時間後にフェードアウト + 削除
+        setTimeout(() => {
+          div.classList.add("fade-out");
+          setTimeout(() => {
+            box.removeChild(div);
+          }, 1000); // フェードアウトのdurationと同じに
+        }, 8000); // 表示時間（ms）
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
